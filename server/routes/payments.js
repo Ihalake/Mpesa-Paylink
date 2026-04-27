@@ -5,7 +5,7 @@ const { generateReceipt } = require("../services/receipt");
 
 const router = express.Router();
 
-// POST /pay -- Trigger an M-Pesa STK Push
+// POST /pay -- Trigger an M-Pesa STK Pushy
 router.post("/pay", async (req, res) => {
   const { linkId, phone } = req.body;
 
@@ -100,8 +100,6 @@ router.post("/mpesa/callback", async (req, res) => {
   const transactionDate = String(metadata.TransactionDate);
   const phoneNumber = String(metadata.PhoneNumber);
 
-  // Find the matching pending payment in our database
-  // We match by phone number and amount since AccountReference gets truncated
   const payment = db
     .prepare(
       `SELECT p.*, l.id as lid FROM payments p
